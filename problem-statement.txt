@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+
+\begin{document}
+Let \(m\ge 1\) and let \(\ell_1,\ldots,\ell_m\) be arbitrary positive integers.
+A spider \(T\) is the finite simple tree obtained from \(m\) disjoint paths of
+edge lengths \(\ell_1,\ldots,\ell_m\) by identifying one endpoint of each
+path to a single common vertex. This includes paths when \(m=1\) or \(m=2\).
+
+A vertex set is independent if it contains no adjacent pair. Define
+\[
+\mu(T)=\min\{|D|: D\text{ is an inclusion-maximal independent set of }T\}.
+\]
+For a positive integer \(r\) and a vertex \(v\in V(T)\), write
+\begin{align*}
+\mathcal I_r(T)&=\{A\subseteq V(T): |A|=r,\ A\text{ is independent in }T\},\\
+\mathcal I_r(T;v)&=\{A\in\mathcal I_r(T): v\in A\},\\
+M_r(T)&=\max_{v\in V(T)}|\mathcal I_r(T;v)|.
+\end{align*}
+A family \(\mathcal F\subseteq\mathcal I_r(T)\) is intersecting if
+\(A\cap B\ne\varnothing\) for all distinct \(A,B\in\mathcal F\).
+
+\paragraph{Given theorem (non-strict spider bound).}
+For every such spider \(T\) and every positive integer \(r\) with
+\(2r\le\mu(T)\), every intersecting family
+\(\mathcal F\subseteq\mathcal I_r(T)\) satisfies
+\[
+|\mathcal F|\le M_r(T).
+\]
+This theorem may be used without proof. It makes no assertion about
+the structure of families attaining equality.
+
+\paragraph{Problem (strict spider theorem).}
+Prove that for every such spider \(T\) and every positive integer \(r\)
+with \(2r<\mu(T)\), every intersecting family
+\(\mathcal F\subseteq\mathcal I_r(T)\) with \(|\mathcal F|=M_r(T)\)
+satisfies
+\[
+\mathcal F=\mathcal I_r(T;v)\quad\text{for some }v\in V(T).
+\]
+The vertex may depend on the family. No uniqueness of the maximizing
+vertex is required, and no equality classification is requested when
+\(2r=\mu(T)\).
+\end{document}

@@ -1,0 +1,1213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Star}{\mathcal I}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Strict Holroyd-Talbot Theorem for Spiders},
+  pdfauthor={Qingyong Liu},pdfsubject={Combinatorics, preprint v1.0.0}}
+\title{The Strict Holroyd--Talbot Theorem for Spiders}
+\author{Qingyong Liu\\[-1pt]
+  \small\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}}
+\date{\small Preprint v1.0.0 \enspace$\cdot$\enspace 18 December 2026\\
+  \href{https://doi.org/10.5281/zenodo.25365550}{doi:10.5281/zenodo.25365550}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $T$ be a spider with arbitrary positive leg lengths, and let
+$\mu(T)$ be the minimum size of an inclusion-maximal independent set.
+We prove that for $2r<\mu(T)$ every maximum intersecting family of
+independent $r$-sets of $T$ consists of all independent $r$-sets
+containing a fixed vertex. The proof uses a quantitative bound on a
+uniform layer of the Boolean lattice. After shifts on consecutive
+pairs of vertices, path independence polynomials control conditional
+inclusion probabilities on the remaining coordinates. A comparison
+with uniform sampling forces a common vertex, and a connectivity
+argument recovers it when the shifts are reversed.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Intersecting families, independent sets,
+spiders, Erd\H{o}s--Ko--Rado property, Holroyd--Talbot conjecture.
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 05D05, 05C69, 05C05.
+
+\section*{Introduction}
+
+How much does one learn about an intersecting family from knowing
+that its size is as large as possible? For independent sets in a graph,
+the Holroyd--Talbot conjecture~\cite{HT} predicts a range in which a
+largest star attains the maximum and a strict range in which equality
+forces a common vertex. We study the latter question for spiders.
+
+Let $T$ consist of paths of positive edge lengths
+$\ell_1,\ldots,\ell_d$ joined at a common endpoint $c$. We call $c$
+the hub even when $T$ is a path. Write $\mu(T)$ for the minimum size
+of an inclusion-maximal independent set. Let $\Star_r(T)$ be the
+collection of independent $r$-sets, let $\Star_r(T;v)$ be the subfamily
+containing $v$, and put $M_r(T)=\max_v|\Star_r(T;v)|$.
+
+Here $d\ge1$ and the lengths are arbitrary positive integers, so
+paths are included. A family is intersecting if any two distinct
+members have a vertex in common.
+
+\begin{theorem}\label{thm:main}
+If $r\ge1$ and $2r<\mu(T)$, then every intersecting family
+$\mathcal F\subseteq\Star_r(T)$ satisfies $|\mathcal F|\le M_r(T)$.
+Equality holds precisely for the families $\Star_r(T;v)$
+with $|\Star_r(T;v)|=M_r(T)$.
+\end{theorem}
+
+The maximizing vertex need not be unique. We make no assertion about
+the equality cases when $2r=\mu(T)$.
+
+Hurlbert and Kamat~\cite{HK} compared the vertex stars of spiders
+and identified largest leaf stars. Frankl and Hurlbert~\cite{FH}
+obtained a size bound over all intersecting families on spiders
+under a restriction on the rank in terms of the number of vertices.
+Hurlbert~\cite{Survey} surveys related results. The author's earlier
+spider preprint~\cite{Spider} treats the size bound for
+$2r\le\mu(T)$, and a separate preprint~\cite{Tree} addresses the
+size bound for general trees. Neither result is used below.
+The Lean development accompanying~\cite{Spider} concerns that
+earlier bound only.
+
+\paragraph{Proof outline.}
+A uniform bound on the size of an intersecting family would lose
+the information needed to identify a common vertex. Instead,
+Lemma~\ref{lem:uniform} relates the density outside a star to the
+fraction missing from that star. Lemmas~\ref{lem:compare}
+and~\ref{lem:transfer} carry this inequality to a random subset
+by conditioning on one point. Lemma~\ref{lem:rate} supplies the
+numerical bounds needed for that comparison. We then shift the
+sets on the legs, count their traces, and analyze equality through
+the reverse sequence of shifts.
+
+\section{A uniform estimate for intersecting families}
+
+We first prove a quantitative estimate on an ordinary uniform layer. For
+integers $a\geq j\geq 0$ write $(a)_j=a(a-1)\cdots(a-j+1)$, with
+$(a)_0=1$.
+
+\begin{lemma}\label{lem:uniform}
+Let $m=N+r$, where $r\geq 2$ and $N\geq 2r$. Let
+$\mathcal A\subseteq\binom{[m]}r$ be intersecting, and choose a point
+$i$ of maximum degree in $\mathcal A$. Define
+\[
+ D=\frac{|\{A\in\mathcal A:i\in A\}|}{\binom{m-1}{r-1}},
+ \qquad
+ G=\frac{|\{A\in\mathcal A:i\notin A\}|}{\binom{m-1}{r}},
+ \qquad
+ c=\max\left\{\frac{2r}{5N-4r+6},\,\frac{r}{N+2r+1}\right\}.
+\]
+Then $G\leq c(1-D)$, with strict inequality whenever $D<1$.
+\end{lemma}
+
+\begin{proof}
+When $r=2$, either $\mathcal A$ is contained in the star at $i$ or
+it consists of the three pairs on a triple of points. Indeed, given
+two intersecting pairs, a pair avoiding their common point must
+consist of the two remaining points, and no further pair meets all
+three. In the first case $G=0$, and in the second
+\[
+ \frac{G}{1-D}=\frac{2}{N(N-1)}<\frac{2}{N+5}\leq c
+\]
+since $N\geq4$. We may henceforth assume $r\geq3$.
+
+Put $p=r/m$, $q=N/m$, and $s=r/N$. Then $s^2\leq c<s$,
+where the first inequality follows from
+$2(N/r)^2-5(N/r)+4-6/r\geq 0$ for $N/r\geq 2$. If $D=1$,
+every $r$-set missing $i$ is disjoint from some member containing $i$,
+and hence $G=0$. Suppose for a contradiction that $D<1$ and
+$G\geq c(1-D)$. Write $\alpha=|\mathcal A|/\binom mr$.
+Since $D$ is the largest of the conditional densities on the stars
+and their average is $\alpha$, we have
+\begin{equation}\label{eq:unif-alpha}
+ D\geq \alpha=pD+qG\geq qc+(p-qc)D,\qquad
+ D\geq \frac{c}{1+c}.
+\end{equation}
+
+\medskip
+\noindent\textbf{A shadow estimate.}
+We recall and prove the needed form of the shadow inequality.
+An initial segment in lexicographic order among the $k$-sets minimizes
+the number of $\ell$-sets containing at least one member, for
+$\ell\geq k$. Here the earlier of two distinct sets contains the
+smallest element of their symmetric difference. By taking complements
+and reversing the ground-set order, it suffices to prove the analogous
+claim for lower shadows in colexicographic order, in which the later
+set contains the largest element of the symmetric difference.
+
+Write $\partial$ for the one-step lower shadow. The shadow of a colex
+initial segment is itself initial. Indeed, the first $k$-set extending
+a given $(k-1)$-set is obtained by adding the least missing element.
+These first extensions are nondecreasing in colex order. To see this,
+let $j$ be the largest point of difference of two $(k-1)$-sets, with
+$j$ in the later set. The earlier set adds a point at most $j$.
+If it adds $j$, it contains all smaller points, and the later set
+misses just one smaller point, giving equal extensions. Otherwise
+the later extension is still later.
+
+We prove the one-step claim by induction on the size of the ground
+set, with the cases $k\leq 1$ or only one possible $k$-set immediate.
+At a point $a$ take the two sections $\mathcal B_0,\mathcal B_1$ of a
+$k$-family, respectively omitting $a$ and containing $a$ with $a$
+removed. Replace each section by a colex initial segment of the same
+size on the smaller ground set. The two sections of the shadow were
+$\partial\mathcal B_0\cup\mathcal B_1$ and $\partial\mathcal B_1$.
+By induction and nesting of initial segments neither size increases.
+Repeat until all sections are initial, which terminates since each
+change decreases the sum of the colex ranks of the members.
+
+If an absent set $X$ precedes a present set $Y$, they must now be
+complementary, since otherwise some section contains this inversion.
+No set can lie strictly between them, since it would give a second
+such inversion with $X$ or $Y$. The ground set therefore has size
+$2k$, and $X,Y$ are the last set omitting the largest point and the
+first set containing it. The family consists of all $k$-sets omitting
+that point except $X$, together with $Y$. The sets other than $Y$
+already cover every $(k-1)$-set omitting that point, since each has
+$k\geq 2$ extensions there. This proves the one-step claim also in
+this case. Iteration proves the assertion for all shadows.
+
+Apply the upper-shadow statement on the $m-1$ points other than $i$
+to the $r$-sets of $\mathcal A$ missing $i$. Their upper shadow on
+level $N$ has density at most $1-D$, because the complement of any
+member of this shadow cannot occur paired with $i$ in $\mathcal A$.
+Set
+\[
+ J=(m-1)_4,\qquad
+ H=N(N-1)\bigl((m-3)(m-4)+(r-1)(N-2)\bigr).
+\]
+Consider the lex initial segment formed by two consecutive parts.
+The first consists of all sets containing the first two points.
+The second consists of the sets containing the first, third and
+fourth points but omitting the second. Its level-$N$ upper shadow,
+including both parts, has density $H/J$.
+
+If the lex initial segment of density $G$ at level $r$ lies within
+these two parts, count extensions separately, using only extensions
+omitting the second point for sets in the second part. These two
+classes of extensions are disjoint. Within each part, after fixing
+the indicated points, the normalized density cannot decrease on
+passing to the upper shadow. This follows by sampling a uniform
+nested pair of subsets of the remaining points. Thus the density
+of the first contribution at level $r$ is at most
+$(r)_2/(N)_2$ times that of its extensions at level $N$, and the
+corresponding factor for the second contribution is
+\[
+ \frac{(r)_3(N-1)}{(N)_3(r-1)}=s\,\frac{r-2}{N-2}.
+\]
+Both factors are strictly less than $s^2$. The shadow estimate and
+$G>0$ would imply $G<s^2(1-D)$, a contradiction.
+Hence this lex segment contains both parts in full, giving
+\begin{equation}\label{eq:unif-D}
+ D\leq 1-H/J.
+\end{equation}
+
+\medskip
+\noindent\textbf{Three inequalities on the uniform layer.}
+All expectations and inner products in the following calculation use
+the uniform law on $\binom{[m]}r$. Write $F$ for the indicator of
+$\mathcal A$, $x_j(X)=\mathbf 1_{\{j\in X\}}$, and
+$x_S=\prod_{j\in S}x_j$. Let $T$ average a function over the
+$r$-sets disjoint from its argument. It is self-adjoint by symmetry.
+For $0\leq j\leq r$ let $V_j$ be the span of the $x_S$ with $|S|\leq j$,
+and let $V_{-1}=\{0\}$. For $|S|=j$,
+\[
+ T x_S=\lambda_j\prod_{a\in S}(1-x_a),
+ \qquad \lambda_j=\frac{(r)_j}{(N)_j}.
+\]
+It follows that $V_j$ is invariant and that $T$ acts on
+$V_j\cap V_{j-1}^{\perp}$ by $(-1)^j\lambda_j$. Indeed, modulo
+$V_{j-1}$ the formula gives this scalar, and self-adjointness preserves
+orthogonality to $V_{j-1}$. These spaces give an orthogonal decomposition
+since $V_r$ is the full function space. Use subscripts $j$ for the
+corresponding orthogonal projections.
+
+Let $L=F_1$, $W=\mathbb E L^2$, $W_2=\mathbb E F_2^2$, and define
+\[
+ X_0=W/\alpha-\alpha,\qquad
+ \beta=\frac{\langle F,(L^2)_1\rangle}{W}
+\]
+with $\beta=0$ when $W=0$. Since $\mathcal A$ is intersecting,
+$\langle F,TF\rangle=0$. The eigenvalues in degrees at least three
+are bounded below by $-\lambda_3$, so
+\[
+ 0\geq \alpha^2-sW+\lambda_2 W_2
+       -\lambda_3\bigl(\alpha(1-\alpha)-W-W_2\bigr).
+\]
+Our first inequality is consequently
+\begin{equation}\label{eq:unif-spectral}
+ X_0\geq A+B W_2/\alpha,\qquad
+ A=\frac{(1-s+2\lambda_3)\alpha-\lambda_3}{s-\lambda_3},
+ \qquad B=\frac{\lambda_2+\lambda_3}{s-\lambda_3}>0.
+\end{equation}
+
+For the next two estimates we record the projections of $L^2$.
+Write $L=\sum_j w_jx_j$ with $\sum_jw_j=0$. The identity
+$\mathbb E x_S=(r)_{|S|}/(m)_{|S|}$ gives
+\[
+ c_0=\frac{rN}{m(m-1)},\qquad
+ \mathbb E(Lx_j)=c_0w_j,\qquad W=c_0\sum_j w_j^2.
+\]
+Thus $c_0w_j=\mathbb E(Fx_j)-p\alpha$ and
+$\max_jw_j=(m-1)(D-\alpha)/N$. Also
+\[
+ (L^2)_1=\frac{m-2r}{m-2}
+       \sum_j\left(w_j^2-\frac{1}{m}\sum_a w_a^2\right)x_j .
+\]
+Indeed the coefficient of $w_j^2$ in
+$\mathbb E(L^2x_j)$ after using $\sum_a w_a=0$ and collecting the
+terms in $\sum_a w_a^2$ separately is
+$p-3(r)_2/(m)_2+2(r)_3/(m)_3=c_0(m-2r)/(m-2)$.
+Subtracting the average over $j$ gives the displayed projection.
+Put $\alpha_0=c/(1+c)$, so \eqref{eq:unif-alpha} gives
+$\alpha\geq\alpha_0$. Since $\lambda_3\leq s^3<c$,
+\eqref{eq:unif-spectral} yields
+\begin{equation}\label{eq:unif-W}
+ W\geq \frac{\alpha((1+\lambda_3)\alpha-\lambda_3)}{s-\lambda_3}
+ \geq W_0:=
+ \frac{\alpha_0((1+\lambda_3)\alpha_0-\lambda_3)}{s-\lambda_3}>0 .
+\end{equation}
+In particular $w=\max_j w_j>0$. By Cauchy--Schwarz,
+\[
+ \left(\sum_j(w-w_j)w_j\right)^2
+ \leq mw \sum_j(w-w_j)w_j^2 .
+\]
+The left side is $(\sum_j w_j^2)^2$. Hence
+\begin{align*}
+ \beta
+ &=\frac{m-2r}{m-2}\frac{\sum_jw_j^3}{\sum_jw_j^2}
+ \leq\frac{m-2r}{m-2}\left(w-\frac{W}{m c_0 w}\right)\\
+ &\leq b(D-\alpha)-\varepsilon,\qquad
+ b=\frac{(N-r)(m-1)}{N(m-2)}.
+\end{align*}
+The constants in the final bound come from
+\eqref{eq:unif-alpha}, \eqref{eq:unif-D} and \eqref{eq:unif-W}. In fact,
+\[
+ 0<w=\frac{m-1}{N}(D-\alpha)
+ \leq w_*:=\frac{m-1}{m}\left(1-(1+c)\frac HJ\right),
+ \qquad
+ \varepsilon=\frac{m-2r}{m-2}\frac{W_0}{m c_0 w_*}>0 .
+\]
+
+To estimate $(L^2)_2$, project the real array $(2w_iw_j)_{i<j}$
+orthogonally in the ordinary Euclidean inner product onto the space
+of symmetric off-diagonal arrays with every row sum zero. Write the
+result as $(b_{ij})_{i<j}$. The removed array has entries of the
+form $a_i+a_j$, since these arrays span the orthogonal complement of
+the row-sum conditions. Its polynomial is
+$(r-1)\sum_i a_i x_i$. The polynomial
+$\sum_{i<j}b_{ij}x_ix_j$ is orthogonal to constants and each $x_i$
+by the row-sum conditions, so it equals $(L^2)_2$. In its squared
+norm, the sums of products of coefficients for ordered pairs of
+edges meeting in one or zero vertices are respectively $-2$ and $1$
+times $\sum_{i<j}b_{ij}^2$, by expanding the squares of the row sums
+and of the total sum. Thus
+\begin{align*}
+ \|(L^2)_2\|^2
+ &=\left(\frac{(r)_2}{(m)_2}-2\frac{(r)_3}{(m)_3}
+                   +\frac{(r)_4}{(m)_4}\right)\sum_{i<j}b_{ij}^2\\
+ &=\frac{(r)_2(N)_2}{(m)_4}\sum_{i<j}b_{ij}^2
+ \leq c_0^2\sum_{i<j}4w_i^2w_j^2\leq 2W^2,
+\end{align*}
+where falling factorials with more factors than a nonnegative integer
+argument are zero. The coefficient comparison follows from
+\[
+ rN(m-2)(m-3)-(r-1)(N-1)m(m-1)
+ =m(m-1)^2-(4m-6)rN\geq m(m/3-1)^2
+\]
+since $rN\leq 2m^2/9$.
+
+Using $\mathbb E(FL)=W$ and Cauchy--Schwarz gives
+\[
+ W^2/\alpha\leq \mathbb E(FL^2)
+ =\alpha W+\beta W+\langle F_2,(L^2)_2\rangle
+ \leq (\alpha+\beta+\sqrt{2W_2})W .
+\]
+This yields our second inequality
+\begin{equation}\label{eq:unif-second}
+ X_0\leq \beta+\sqrt{2W_2}.
+\end{equation}
+
+For the third inequality, sample a uniformly random ordered triple
+$X_1,X_2,X_3$ of pairwise disjoint $r$-sets, possible since $m\geq 3r$.
+Multiply $\sum_jF(X_j)\leq 1$ by $\sum_jL(X_j)^2$ and take expectations.
+Each ordered pair of different positions is uniformly distributed
+over ordered disjoint pairs, giving
+\[
+ \mathbb E(FL^2)+2\langle F,T(L^2)\rangle\leq W.
+\]
+The eigenvalues in the first three degrees give
+\[
+ \langle F,T(L^2)\rangle
+ =\alpha W-s\beta W+\lambda_2\bigl(\mathbb E(FL^2)-\alpha W-\beta W\bigr).
+\]
+Inserting $\mathbb E(FL^2)\geq W^2/\alpha$ now yields
+\begin{equation}\label{eq:unif-third}
+ X_0\leq C,\qquad
+ C=\frac{1-3\alpha+2(s+\lambda_2)\beta}{1+2\lambda_2}.
+\end{equation}
+
+
+Taking two thirds of \eqref{eq:unif-second} and one third of
+\eqref{eq:unif-third} and using \eqref{eq:unif-spectral} gives
+\begin{equation}\label{eq:unif-combined}
+ A\leq C/3+2\beta/3+2\alpha/(9B).
+\end{equation}
+Here we used
+$(2/3)\sqrt{2W_2}-BW_2/\alpha\leq 2\alpha/(9B)$,
+which follows by completing the square.
+
+\medskip
+\noindent\textbf{Checking the constants.}
+The remainder is polynomial arithmetic. Put
+\begin{align*}
+ g&=N-r,& u&=r(r-1)(r-2),& a&=g(N-1)(N-2)+2u,\\
+ v&=rg(m-3),& e&=(r-1)(m-4),& z&=N(N-1),\\
+ f&=z+2r(r-1).
+\end{align*}
+Then $A=(a\alpha-u)/v$, $B=re/v$, and
+$C=[z(1-3\alpha)+2r(m-2)\beta]/f$.
+Multiplication of \eqref{eq:unif-combined} by $9vef$ gives
+$P\alpha\leq Q+R\beta$, where
+\begin{align*}
+ P&=9aef+9zve-2vfg(m-3),\\
+ Q&=9uef+3zve,\qquad
+ R=6ve\bigl(r(m-2)+f\bigr).
+\end{align*}
+Write $c=U/V$, taking $(U,V)=(2r,5N-4r+6)$ if
+$3N\leq 8r-4$, and $(U,V)=(r,N+2r+1)$ otherwise.
+At equality either choice is valid. Set
+\begin{align*}
+ L_0&=U+V, & Z&=VJ-L_0H, & \Omega&=(a+v)U-uL_0,\\
+ S&=gmU\Omega VJ, & T_0&=(m-2)L_0^2rNZ, &
+ R_0&=6e\bigl(r(m-2)+f\bigr).
+\end{align*}
+We have
+\[
+ W_0=\frac{U\Omega}{vL_0^2},\qquad
+ w_*=\frac{(m-1)Z}{mVJ},\qquad R\varepsilon=\frac{R_0 S}{T_0}.
+\]
+In particular $Z,T_0>0$ under our assumption, since $w_*>0$.
+
+Define three polynomials in $r,N$ by
+\begin{align*}
+ P_1&=P,\\
+ P_2&=T_0(PU-QL_0)+R_0SL_0,\\
+ P_3&=T_0\bigl((m-2)\{P[rVJ-(rV-UN)H]-QmVJ\}
+                      -Rg(m-1)Z\bigr)\\
+    &\hspace{2em}+R_0S(m-2)mVJ .
+\end{align*}
+We verify below that all three are positive.
+Since $P,R,b>0$, our bound for $\beta$ forces
+$(P+Rb)\alpha-Q-RbD+R\varepsilon\leq 0$.
+Substituting the lower bound for $\alpha$ from
+\eqref{eq:unif-alpha} shows that the linear function
+\[
+ \Phi(D)=(P+Rb)\frac{UN+(rV-UN)D}{mV}-Q-RbD+\frac{R_0S}{T_0}
+\]
+must be nonpositive somewhere in the interval
+$[U/L_0,\,1-H/J]$ by \eqref{eq:unif-D}.
+Its endpoint values, however, are $P_2/(T_0L_0)$ and
+$P_3/[T_0(m-2)mVJ]$, both positive. This is the required contradiction.
+
+For completeness, the following coefficient certificate verifies the
+three signs. The degrees $d$ of $P_1,P_2,P_3$ are $7,18,24$,
+respectively. Substitute $r=3+x$ in both ranges, and make the
+following substitutions for $N$ with $x,y\geq 0$.
+\[
+ \begin{array}{c|c|c}
+  \text{range}&N&\text{multiplier}\\ \hline
+  1&(6r+(8r-4)y)/(3+3y)&(3+3y)^d\\
+  2&(8r-4+y)/3&3^d
+ \end{array}
+\]
+The ranges cover the whole domain, with $3N=8r-4$ in the second.
+After multiplying, each polynomial has degree at most $d$ in each
+variable. The constant coefficients are positive and no coefficient
+is negative. Here are the counts and least values of the nonzero
+coefficients, with one pair per range.
+\[
+ \begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{1}&\multicolumn{2}{c}{2}\\
+ &\text{count}&\text{least}&\text{count}&\text{least}\\ \hline
+ P_1&64&2598156&35&21\\
+ P_2&361&4305983475308544&179&162\\
+ P_3&625&612117080932486072320&314&162
+ \end{array}
+\]
+Here is a self-contained verification in JavaScript with exact
+integer arithmetic. The function \texttt{values} evaluates the three
+polynomials after the substitution and multiplication in the table.
+It uses $r,N$ scaled by the denominator $h$ of the substitution.
+Thus constants added to linear expressions are scaled by $h$ as well.
+The terms involving $R_0S$ need one extra factor of $h$, since they
+have total degree one lower than the other terms after this scaling.
+
+For a polynomial $F$ of degree at most $d$ with integer coefficients,
+the function \texttt{coeff} takes the list $F(0),\ldots,F(d)$ to its
+power coefficients. At step $j$ it adds the coefficients of
+$\Delta^j F(0)(x)_j/j!$, using forward differences. This formula
+follows by applying $\Delta(x)_j=j(x)_{j-1}$ in the basis of
+falling factorials. Applying the function to rows and then columns
+therefore checks the entire coefficient array.
+\begingroup\small
+\begin{verbatim}
+function values(k,x,y) {
+  let a0=3n+x, h=(k==1 ? 3n+3n*y : 3n), r=a0*h
+  let N=(k==1 ? 6n*a0+(8n*a0-4n)*y : 8n*a0-4n+y)
+  let m=N+r, g=N-r, u=r*(r-h)*(r-2n*h)
+  let J=(m-h)*(m-2n*h)*(m-3n*h)*(m-4n*h)
+  let z=N*(N-h), H=z*((m-3n*h)*(m-4n*h)+(r-h)*(N-2n*h))
+  let a=g*(N-h)*(N-2n*h)+2n*u, v=r*g*(m-3n*h)
+  let e=(r-h)*(m-4n*h), f=z+2n*r*(r-h)
+  let P=9n*a*e*f+9n*z*v*e-2n*v*f*g*(m-3n*h)
+  let Q=9n*u*e*f+3n*z*v*e, R0=6n*e*(r*(m-2n*h)+f)
+  let R=v*R0, U=(k==1 ? 2n*r : r)
+  let V=(k==1 ? 5n*N-4n*r+6n*h : N+2n*r+h)
+  let L=U+V, Z=V*J-L*H, W=(a+v)*U-u*L
+  let S=g*m*U*W*V*J, T=(m-2n*h)*L*L*r*N*Z
+  let B=P*(r*V*J-(r*V-U*N)*H)-Q*m*V*J
+  return [P, T*(P*U-Q*L) + h*R0*S*L,
+    T*((m-2n*h)*B-R*g*(m-h)*Z) + h*R0*S*(m-2n*h)*m*V*J]
+}
+function coeff(v) {
+  let b=v.map(t=>0n), f=1n, t=[1n]
+  for(let j=0; v.length>0; j++) {
+    if(v[0]%f!=0n) throw Error()
+    for(let i=0; i<=j; i++) b[i]+=v[0]/f*t[i]
+    v=v.slice(1).map((w,i)=>w-v[i])
+    t=[0n,...t].map((w,i)=>w-BigInt(j)*(t[i]||0n))
+    f*=BigInt(j+1)
+  }
+  return b
+}
+for(let k of [1,2]) for(let j of [0,1,2]) {
+  let I=Array.from({length:[8,19,25][j]},(_,i)=>BigInt(i))
+  let T=I.map(x=>coeff(I.map(y=>values(k,x,y)[j])))
+  let a=I.flatMap(i=>coeff(T.map(row=>row[i])))
+  if(a[0]<=0n || a.some(v=>v<0n)) throw Error()
+  let b=a.filter(v=>v>0n)
+  console.log(k,j+1,b.length,b.reduce((v,w)=>v<w?v:w))
+}
+\end{verbatim}
+\endgroup
+\end{proof}
+
+
+\section{Comparison with the uniform layer}
+
+An event on subsets of a finite set is increasing if it is closed
+under taking supersets. We use the following elementary comparison.
+The extra points in a uniform sample below are simply ignored when
+testing an event.
+
+\begin{lemma}\label{lem:compare}
+Let $X$ be a random subset of a set $B$ of size $A$, and let $m\ge A$,
+$0\le r\le m$ be integers. Suppose $|X|\le r$ almost surely. After prescribing $h$ points of $B$ to be in $X$ and
+$e$ other points to be outside $X$, assume that each as yet
+unspecified point has conditional probability at most
+\[
+ \frac{r-h}{m-h-e}
+\]
+of belonging to $X$, whenever the prescription has positive
+probability and $0\le r-h< m-h-e$. Then for each increasing event on $B$, its probability
+under $X$ is at most that under a uniform $r$-subset of an $m$-set
+containing $B$. The same comparison holds conditionally on any positive-probability
+prescription with $0\le r-h\le m-h-e$, with the same prescription imposed on the uniform set.
+\end{lemma}
+
+\begin{proof}
+After any prescription, put $s=r-h$, $l=m-h-e$ and let $C$ be the
+remaining unspecified part of $B$. Compare with a uniform $s$-set
+$Y$ on the $l$ remaining points. We induct on $|C|$. The assertion
+is immediate if $C$ is empty or $s=0$. If $s=l$, the uniform set
+contains all remaining points, so the assertion follows from
+monotonicity even if $X$ may omit some of them. Otherwise, for
+the restricted event $E$ there is some $i\in C$ for which
+\[
+ \Prob(E\mid i\in Y)\ \ge\ \Prob(E\mid i\notin Y).
+\]
+Indeed the sum of the covariances of $\mathbf 1_E$ with all $l$
+membership indicators is zero. Each covariance for a point outside
+$C$ is nonpositive, since including that point leaves a uniform
+$(s-1)$-set in place of a uniform $s$-set on the other points.
+These two sets can be nested using a random ordering. This proves
+the assertion about $i$. Apply induction in each positive-probability
+branch of the decision on $i$ for $X$. Replacing the probability of
+the inclusion branch by $s/l$ can only increase the resulting upper
+bound, by the choice of $i$. This gives the desired comparison.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer}
+Suppose $r\ge3$, $m=N+r\ge 3r$, and a random subset $X$ of $B$
+satisfies $|X|\le r$, $|B|\le m$ and the conditional probability
+bounds of Lemma~\ref{lem:compare}. Write
+\[
+ p_*=\max_{i\in B}\Prob(i\in X),\qquad
+ \eta=\max\left\{\frac{2r}{5N-4r+6},\frac{r}{N+2r+1}\right\}.
+\]
+Suppose $0<p_*<1$ and $\eta\le p_* /(1-p_*)$. If $\mathcal E$ is an
+increasing intersecting family of nonempty subsets of $B$, then
+\[
+ \Prob(X\in\mathcal E)\le p_* .
+\]
+In case of equality there is an $i\in B$ in every member of
+$\mathcal E$ of size at most $r$.
+\end{lemma}
+
+\begin{proof}
+On an $m$-set containing $B$ take the intersecting family
+$\mathcal A$ of all $r$-sets $S$ with $S\cap B\in\mathcal E$.
+We may suppose $\mathcal A$ is nonempty. Choose a point of maximum
+degree $i$ in $\mathcal A$ belonging to $B$. This is possible since
+replacing a point outside $B$ by a missing point of $B$ preserves
+membership. Let $D,G$ be as in Lemma~\ref{lem:uniform}. Then $D\ge G$,
+since the maximum conditional density on a star is at least the
+overall density. For $p_i=\Prob(i\in X)$, the two conditional
+comparisons give
+\begin{align*}
+ \Prob(X\in\mathcal E)
+ &\le p_i D+(1-p_i)G\\
+ &\le p_* D+(1-p_*)G\\
+ &\le p_* D+(1-p_*)\eta(1-D)\le p_* .
+\end{align*}
+A zero-probability branch needs no estimate. The third inequality
+is strict if $D<1$. If $D=1$, then $G=0$, so no member of
+$\mathcal E$ of size at most $r$ can omit $i$, since such a member
+could be extended to an $r$-set omitting $i$.
+\end{proof}
+
+\section{A coefficient bound for paths}
+
+For a path on $L$ vertices let $P_L(z)$ count all its independent
+sets by size, so $P_0=1$, $P_1=1+z$, and
+$P_L=P_{L-1}+zP_{L-2}$ by considering an endpoint.
+We use $P_{-1}=1$ and $P_{-2}=0$, which also make the recurrence
+valid at $L=1,0$. The following bound will be applied to conditional
+probabilities. The two products in it account for the counts from sets originally
+omitting and containing the hub, respectively.
+
+\begin{lemma}\label{lem:rate}
+Let $n=\sum_j\ell_j$, $a_j=\lceil\ell_j/2\rceil$,
+$b_j=\lfloor\ell_j/2\rfloor$, $\beta_j=\lceil(\ell_j-1)/3\rceil$,
+and $A=\sum_j a_j$. Suppose $\sum_j\beta_j\ge 2r$. Put
+\[
+ M_1=\frac{2n+7r}{5},\qquad M_2=n-2r,\qquad
+ M_3=A+\frac{2r}{5},\qquad M=\max\{M_1,M_2,M_3\}.
+\]
+Write $P_L=P_L(z)$ for the independence polynomial of the path on
+$L$ vertices, with $P_{-1}=1$ and $P_{-2}=0$.
+Let $h_j,e_j$ be nonnegative integers with $h_j+e_j\le a_j$, and set
+\[
+ h=\sum_j h_j,\qquad e=\sum_j e_j,\qquad s=r-h,\qquad
+ L_j=\ell_j-2h_j-e_j,\qquad F=\prod_j P_{L_j}.
+\]
+Let $K$ be zero or a product $\prod_j P_{L_j-\tau_j}$, where
+$\tau_j\in\{0,1\}$ and $\tau_j=1$ whenever $h_j=e_j=0$.
+Consider an index $i$ with $h_i+e_i<a_i$. Obtain $F^+$ from $F$
+by shortening its $i$th path by two vertices. Obtain $K^+$ in the
+same way from $K$, or set $K^+=0$. In particular $K^+=0$ if $K=0$.
+If $s\ge 1$ and $[z^s](F+zK)>0$, then
+\[
+ p=\frac{[z^{s-1}](F^++zK^+)}{[z^s](F+zK)}
+ \ \le\ \frac{s}{M-h-e}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $\delta_j=b_j-\beta_j$ and $D=\sum_j\delta_j$.
+We have $\delta_j\ge \lfloor\ell_j/6\rfloor$ by considering
+$\ell_j$ modulo six, and $\sum_j b_j\ge 2r+D$.
+In particular $M-h-e>0$.
+Write $[U]_k=[z^k]U$, with negative indices giving zero.
+All path lengths $L_j$ are at least $-1$, and $L_i\ge1$.
+In a nonzero product we replace paths of length $-1$ by paths
+of length zero without changing the polynomial.
+
+We first record some coefficient estimates. For $L\ge0$ and
+$0\le k\le\lceil L/2\rceil$, write
+\[
+ f_L(k)=\frac{k(k+1)}{L-k+1},\qquad
+ R_L(k)=\frac{(L-2k)(L-2k+1)}{L-k+1}=L-3k+f_L(k).
+\]
+Indeed $[P_L]_k=\binom{L-k+1}{k}$, by subtracting
+$0,1,\ldots,k-1$ from the increasing positions of the chosen vertices.
+Consequently $[P_L']_k/[P_L]_k=R_L(k)$ and
+$[(1+z)P_L']_k/[P_L]_k=L-2k+f_L(k)$.
+For a product $U=\prod_jP_{m_j}$ with $m_j\ge0$,
+the coefficient ratios for $U'$ and $(1+z)U'$ at degree $v$
+are therefore weighted averages of
+\[
+ \sum_jR_{m_j}(k_j)
+ \quad\text{and}\quad
+ \sum_j\bigl(m_j-2k_j+f_{m_j}(k_j)\bigr),
+\]
+respectively, over $\sum_jk_j=v$ with weights $\prod_j[P_{m_j}]_{k_j}$.
+We only need positive weights. Inequalities obtained by multiplying
+these lower bounds by $[U]_v$ also hold when that coefficient vanishes.
+
+Put $g_j=3(\ell_j-2\beta_j)/5$. For any admissible $k$,
+\begin{align}
+ L\le\ell_j\quad &\Longrightarrow\quad
+ f_L(k)+g_j\ge k,\qquad f_L(k)+\delta_j\ge 2k/5,
+ \label{eq:ordinary-rate}\\
+ L\le\ell_j-1\quad &\Longrightarrow\quad
+ f_L(k)+g_j\ge 21k/20,\qquad f_L(k)+\delta_j\ge k/2.
+ \label{eq:short-rate}
+\end{align}
+Here $L\ge0$. For the first inequality in \eqref{eq:ordinary-rate},
+write $\ell=\ell_j$. The function $f_L(k)$ decreases with $L$.
+If $\ell\ge 3\beta_j$, then $g_j\ge\ell/5$ and
+$5k(\ell-2k)\le\ell(\ell-k+1)$ since the difference is
+$(\ell-3k)^2+k^2+\ell$. Otherwise $\ell\equiv2\pmod3$ and
+$g_j=(\ell-2)/5$. The desired inequality reduces to
+\[
+ (\ell-3k)(\ell-3k-1)+k(k-1)\ge2,
+\]
+which holds since $\ell-3k$ is an integer congruent to two modulo three.
+For the first inequality in \eqref{eq:short-rate}, use
+$g_j\ge(\ell-2)/5$. For $k\ge1$, multiplying
+$f_{\ell-1}(k)+(\ell-2)/5-21k/20$ by $20(\ell-k)$ gives
+\[
+ 4(u-1)^2-k(u-1)+2k^2+3k-4,\qquad u=\ell-3k.
+\]
+This is positive since $4(u-1)^2-k(u-1)\ge-k^2/16$.
+For $k=0$ the assertion follows from $g_j\ge0$.
+For the bounds with $\delta_j$, the case $k\le2\delta_j$ is immediate.
+Otherwise $k\ge2\delta_j+1$ and $\ell_j\le6\delta_j+5$.
+Thus $(k+1)/(L-k+1)$ is at least
+$(2\delta_j+2)/(4\delta_j+5)\ge2/5$, and at least $1/2$
+if $L\le\ell_j-1$.
+
+We may assume $p>0$. If $K^+=0$, we may discard $K$ in the denominator,
+which cannot decrease $p$. The denominator left after discarding is
+positive since $[F]_s\ge [F^+]_{s-1}>0$. In the remaining case $L_i-\tau_i\ge1$.
+Let $H$ and $J$ be obtained from $F$ and $K$ by shortening the $i$th
+path by one vertex, taking $J=0$ when $K$ has been discarded or is zero.
+The recurrence $P_L=P_{L-1}+zP_{L-2}$ gives
+\[
+ F+zK=H+zJ+z(F^++zK^+)
+\]
+after any such discard. Since $F^++zK^+\le H+zJ$ coefficientwise,
+writing $X=[H]_{s-1}$ and $Y=[J]_{s-2}$ yields
+\begin{equation}\label{eq:rate-denominator}
+ \frac{s}{p}\ \ge\
+ \frac{[H+(1+z)H']_{s-1}
+       +[J+(1+z)J']_{s-2}+[(1+z)J]_{s-1}}{X+Y}.
+\end{equation}
+Indeed the lower bound is $s+s[H+zJ]_s/[H+zJ]_{s-1}$.
+
+Write $H=\prod_j P_{m_j}$ with $m_j\ge0$.
+Their sum $w$ satisfies
+\begin{equation}\label{eq:rate-length}
+ w\ge n-2h-e-1=\sum_jb_j-h+(A-h-e)-1
+      \ge 2s+D ,
+\end{equation}
+since $A-h-e\ge1$. If $J\ne0$, its effective lengths
+are obtained by subtracting one from $t$ of the $m_j$, for some $t$.
+Each length of $J$ is at most $\ell_j-1$ by the condition on $\tau_j$.
+For $J=0$ put $t=0$.
+Let $B_i=M_i-h-e$ for $i=1,2,3$.
+For the first term of the numerator in \eqref{eq:rate-denominator},
+the coefficient estimates above give
+\[
+ [H+(1+z)H']_{s-1}\ge
+ X\max\{B_1+1,\ B_2+2,\ B_3+8/5\}.
+\]
+In fact, the multiplier is at least
+$n-2h-e-2s+2+\sum_j f_{m_j}(k_j)$ for each contributing tuple.
+Use \eqref{eq:ordinary-rate} with
+$\sum_jg_j\le(3n-12r)/5$, or use $f_{m_j}(k_j)\ge0$, or use
+$\sum_j f_{m_j}(k_j)\ge 2(s-1)/5-D$, respectively.
+For $s\ge2$, the last two terms of that numerator together are at least
+\[
+ Y\max\left\{B_1+3-t+\frac{s-2}{20},\
+ B_2+5-t,\ B_3+4-t+\frac{s}{10}\right\}.
+\]
+Indeed their multiplier is at least
+$n-2h-e-2s+5-t+\sum_j f_{m'_j}(k_j)$, where $m'_j$ are the
+lengths in $J$ and $\sum_jk_j=s-2$. Apply \eqref{eq:short-rate}
+in the same three ways. When $s=1$ or $Y=0$ the claim already follows.
+
+To establish both $B_1$ and $B_3$ as lower bounds in
+\eqref{eq:rate-denominator}, it is enough to show
+\begin{equation}\label{eq:rate-recovery}
+ \left(t-3-\frac{s-2}{20}\right)Y\le X.
+\end{equation}
+Assume $t\ge4$. Regard the $t$ vertices added to the disjoint paths
+of $J$ to obtain those of $H$ as new endpoints, one on each of $t$
+distinct paths. For an independent $(s-2)$-set counted by $Y$,
+let $b$ count new endpoints whose neighbor is selected. An endpoint
+without a neighbor is never counted in $b$. Write $Y=Y_0+Y_1$, where
+$Y_0$ counts sets with $b<t$ and $Y_1$ counts sets with $b=t$.
+
+For a set with $b<t$, add one of the $t-b$ available endpoints,
+and replace any $j$ of the $b$ selected neighbors by their endpoints.
+These operations produce independent $(s-1)$-sets counted by $X$.
+Give each construction weight $1/(j+1)$. The resulting set
+contains $j+1$ new endpoints, and specifying which one was added
+recovers the construction, so each output has total weight at most one.
+Each input contributes
+\[
+ (t-b)\sum_{j=0}^b\frac{\binom bj}{j+1}
+ =(t-b)\frac{2^{b+1}-1}{b+1}\ge t-1.
+\]
+For $b=0$ this is immediate, and for $1\le b\le t-1$ use
+$2^{b+1}-1\ge b(b+1)$ and $b(t-b)\ge t-1$.
+Thus $X\ge(t-1)Y_0$.
+For inputs counted by $Y_1$, replacing any subset of the $t$ selected
+neighbors by their endpoints gives $2^t$ distinct independent
+$(s-2)$-sets per input, with no coincidences between inputs since
+all replacements can be reversed. Hence $[H]_{s-2}\ge2^tY_1$.
+
+We claim that $(s-1)X\ge2[H]_{s-2}$.
+For $L=m_j$ and admissible $k$ we have
+\[
+ R_L(k)\ge (L-2k-\delta_j)/2.
+\]
+To see this put $a=L-2k$. If $a\le\delta_j$, nonnegativity suffices.
+Otherwise $a\ge1+\lfloor L/6\rfloor$ and
+$R_L(k)/a=2(a+1)/(L+a+2)\ge1/4$. If this ratio is less than $1/2$,
+then $3a<L-2$, whence $a\le2\lfloor L/6\rfloor\le2\delta_j$,
+which also proves the bound. Summation using \eqref{eq:rate-length}
+at rank $s-2$ gives the claim by the derivative formula.
+It follows that $X\ge 2^{t+1}Y_1/(s-1)$.
+Now
+\[
+ (s-1)\left(t-3-\frac{s-2}{20}\right)
+ \le5(t-59/20)^2 \le\frac{2^{t+2}}{t-1}\qquad(t\ge4).
+\]
+The first inequality is obtained by maximizing a quadratic.
+For the second, direct substitution verifies $4\le t\le8$,
+and for $t\ge8$ the ratio of successive values of
+$(t-1)(t-59/20)^2$ is at most
+$(8/7)(121/101)^2<2$.
+Thus the part of the left side of \eqref{eq:rate-recovery} coming
+from $Y_1$ is at most $2X/(t-1)$ and the part from $Y_0$ at most
+$(t-3)X/(t-1)$. This proves \eqref{eq:rate-recovery}.
+
+It remains to consider $B_2$ only when $M_2\ge M_3$, so that
+$\sum_j b_j\ge12r/5$. Now $w\ge12r/5-h\ge12s/5$ by
+\eqref{eq:rate-length}. For $L>0$ we have
+$R_L(k)\ge \max\{L-2k,0\}^2/L$ by its formula.
+Omitting zero-length paths, the Cauchy--Schwarz inequality gives,
+for $\sum_j k_j=s-2$,
+\[
+ \sum_j R_{m_j}(k_j)\ge \frac{(w-2s)^2}{w}\ge\frac{s}{15}.
+\]
+It follows that $X\ge[H]_{s-2}/15$.
+If $t\le5$ the bound for $B_2$ is already sufficient, and if $t\ge6$,
+we have $X\ge(t-1)Y_0$ and
+$X\ge 2^tY_1/15\ge(t-5)Y_1$. Consequently $(t-5)Y\le2X$,
+as required in \eqref{eq:rate-denominator}. This completes the proof.
+\end{proof}
+
+
+\section{Moving the intersections to selected vertices}
+
+From now on let $2r<\mu(T)$ and assume $|\mathcal F|\ge M_r(T)$ for an
+intersecting family $\mathcal F\subseteq\Star_r(T)$. Use $n,a_j,b_j,\beta_j,A$ as in
+Lemma~\ref{lem:rate}, so $|V(T)|=n+1$. There is a maximal independent
+set containing the hub of size $1+\sum_j\beta_j$. Indeed, after
+choosing the hub and excluding its neighbors, one can independently
+choose a maximal independent set of size $\lceil L/3\rceil$ on each
+remaining path of length $L$ in vertices. For this, choose the middle
+of each consecutive block of three, then the last vertex of any
+remaining block of one or two vertices. Every vertex outside the set
+has a neighbor in it. Thus
+\begin{equation}\label{eq:size}
+ \sum_j\beta_j\ge2r,\qquad
+ A\ge\sum_j b_j\ge\sum_j\beta_j,\qquad n\ge4r .
+\end{equation}
+
+For $r=1$ the result is immediate. For $r=2$, an intersecting family
+of pairs with no common point has size at most three. In fact, if it
+contains $\{u,v\},\{u,w\}$ and a pair missing $u$, that pair must be
+$\{v,w\}$ and no further pair is possible. A leaf star has size
+$n-1>3$. We can therefore assume $r\ge3$.
+
+Number the vertices on each leg from the leaf towards the hub,
+omitting the hub. On leg $j$ group positions $1,2$ into a pair,
+then $3,4$, and so on. In each pair call the first position left and
+the second right. On an odd leg there is also a final single position.
+Let $B$ be the set of all left and single positions. Its size is $A$,
+and it is independent in $T$. In particular our family has at least
+two members, since $B$ alone supplies $\binom{A-1}{r-1}$ members of
+a leaf star.
+
+For distinct $u,v$ the shift $v\to u$ on a family replaces each
+set $S$ containing $v$ and missing $u$ by $S-v+u$ if the latter
+set is absent from the family. Here and below a vertex added to or
+removed from a set stands for its singleton. The shift preserves
+cardinality and respects inclusion of families. Indeed, on each
+pair of alternatives with a fixed tail off $\{u,v\}$ it places a
+single available set on the $u$ side and retains both when both
+are present. We use shifts on ordinary sets, including when a
+resulting set would no longer be independent. For shifts of the
+rank-$r$ family we shift the ambient collection at the same time.
+We will separately specify shifts acting only on traces, where
+the trace of a set on a specified set of vertices is their intersection.
+
+We recall two intersection facts. If intersections are required on a
+specified set of coordinates containing $u,v$, a shift $v\to u$
+preserves that condition. The only possible loss of intersection
+is between a changed set and an unchanged one retaining $v$ but
+missing $u$. The latter had its $u$-alternative in the old family,
+and that alternative had to meet the old version of the changed set
+outside $\{u,v\}$ on the specified coordinates. Moreover, if no set
+contains both $u$ and $v$, after the shift intersections are guaranteed
+even with $v$ removed from the specified coordinates. Indeed, for two
+distinct sets retaining $v$, the $u$-alternative of one must have met
+the other off the pair. The argument also works for sets of
+different sizes. In a family of at least two members, each resulting
+trace on the specified coordinates is nonempty.
+
+Shift each right position to the left position of the same pair,
+processing each leg from the leaf towards the hub. No set can
+contain both members of a pair about to be processed, because the
+previous shifts left those positions alone. Thus intersections in
+the shifted family are guaranteed on $B\cup\{c\}$.
+
+\subsection*{Counting after the shifts}
+
+For any specified subset of $u$ positions in $B$ on a leg of
+length $\ell=2b$ or $2b+1$, the polynomial counting shifted sets
+on the leg with exactly that trace, when the hub is absent, is
+\begin{equation}\label{eq:trace}
+ z^u P_{b-u}.
+\end{equation}
+We justify this at the level of the whole independence collection,
+whose shifts act separately at each rank. In a consecutive run of
+$k$ occupied pairs, each pair contributes one letter, left or right.
+Originally the words are $L^j R^{k-j}$ for $0\le j\le k$, because
+$RL$ is forbidden. After the shifts they are the all-left word and
+the $k$ words with exactly one right letter. In fact after the first
+$i$ shifts, the words with $j<i$ have become
+$L^j R L^{i-1-j}R^{k-i}$, and the others have stayed as they were.
+This follows by induction, since the word with $j=i$ is blocked in
+the next shift by the word with $j=i+1$. Runs separated by an empty
+pair are independent of one another. On an odd leg, if the final
+single position is occupied, a run immediately preceding it was
+forced to be all left and stays so.
+
+With the left positions fixed, list in order the pairs whose left
+position is absent. Right positions chosen in this list cannot be
+consecutive in the list, as that would put two right letters in the
+same occupied run. Conversely this restriction suffices, subject
+only to deleting the last position of the list if the final single
+position is occupied. These choices give exactly $P_{b-u}$, including
+the case of an empty list with the single position occupied, where
+$P_{-1}=1$. This proves \eqref{eq:trace}.
+
+When $c$ is present, the last vertex of each leg is forbidden before
+shifting. On an odd leg this excludes the final single position and
+leaves the factor \eqref{eq:trace} on the remaining positions. On an
+even leg the last pair now has only its left position available, so
+the factor becomes $z^uP_{b-1-u}$. These calculations can be made
+leg by leg because, conditional on the hub, the initial collections
+are products over the legs, and a shift within a factor acts on every
+copy of that factor in the same way.
+
+\subsection*{An odd leg is available}
+
+If some leg is odd, fix one such leg, called the distinguished leg,
+and let $y$ denote its final single position. Perform one more
+ordinary shift $c\to y$. The two positions never occurred together,
+and the pair shifts have not touched them. Intersections now occur
+on $B$ alone.
+
+Here is the effect on the count, with $c$ no longer recorded in
+the trace. On the distinguished leg put $b=\lfloor\ell/2\rfloor$
+and fix $u$ left positions, apart from $y$. For fixed traces on all
+other legs let $U,V$ be their products of factors for the hub absent
+and present, respectively, including the powers of $z$ on these
+legs. Use $V=0$ for an impossible trace. Before the last shift,
+the $y$-sets have polynomial $z^{u+1}P_{b-1-u}U$ and the $c$-sets
+have polynomial $z^{u+1}P_{b-u}V$.
+The common tails of these two types have polynomial
+$z^u P_{b-1-u}V$. To see this, on the distinguished leg the tails
+allowed with $y$ are a subcollection of those allowed with $c$,
+and on the other legs the inclusion goes the other way. These
+inclusions hold before the pair shifts and are preserved by them.
+The common tails are obtained by using the smaller collection on
+each side.
+
+Thus the $c$-sets which move to $y$ have polynomial
+$z^{u+1}(P_{b-u}-P_{b-1-u})V=z^{u+2}P_{b-2-u}V$.
+Including the sets which originally used neither $c$ nor $y$,
+we find that for a specified trace of size $v$ on the distinguished
+leg, now counting $y$ in $v$, the polynomial is
+\begin{equation}\label{eq:special}
+ z^v P_{b-v}U+z^{v+1}P_{b-1-v}V .
+\end{equation}
+This holds whether or not $y$ is in the trace. In particular all
+positions in $B$ on that leg are now symmetric in the count.
+
+\subsection*{All legs are even}
+
+In this case keep the ambient collection after the pair shifts.
+For a trace $S\subseteq B\cup\{c\}$ let $w(S)$ be the number of
+sets of the shifted ambient rank $r$ with exactly that trace.
+The distinct traces of the shifted intersecting family form an
+intersecting family $\mathcal H$ of nonempty sets. Its weight
+$\sum_{S\in\mathcal H}w(S)$ is at least the original family size.
+
+For each $i\in B$ and $S\subseteq B\setminus\{i\}$ we have
+\begin{equation}\label{eq:evenweight}
+ w(S+c)\le w(S+i).
+\end{equation}
+Indeed on the leg of $i$ the two counts use the same path factor
+$P_{b-1-u}$, where $u$ is the number of points of $S$ on that leg.
+On every other leg $P_{b-1-u}$ for the first count is bounded
+coefficientwise by $P_{b-u}$ for the second count. The overall
+powers of $z$ are identical. Thus ordinary shifts $c\to i$ on
+$\mathcal H$ preserve intersection and never decrease weight.
+Apply them until stable for every $i\in B$. Each change decreases
+the number of traces containing $c$, so this is finite. All resulting
+traces still have positive weight.
+
+The stable traces intersect on $B$ alone. Indeed, if two traces
+containing $c$ have disjoint parts in $B$, those parts have union
+of size at most $2r-2<A$. Choose $i$ outside their union.
+The $i$-alternative of the first trace is then present and misses
+the second, a contradiction. This argument also excludes the
+singleton trace $\{c\}$, by taking both traces equal to it.
+
+
+\section{The distribution on the selected vertices}
+
+Let $\mathcal D$ be the ambient rank-$r$ collection after the
+pair shifts and, if there is an odd leg, the extra shift to $y$.
+The shifts on traces in the all-even case do not change $\mathcal D$.
+Put $Z=|\mathcal D|=|\Star_r(T)|$. Let $X$ be the trace on $B$ of
+a uniformly random member of $\mathcal D$, and write
+$p_*=\max_{i\in B}\Prob(i\in X)$.
+
+We first check that
+\begin{equation}\label{eq:marginal}
+ \frac{r}{n+1}\le p_*\le\frac{M_r(T)}{Z}.
+\end{equation}
+For the upper bound, on each leg the count is symmetric in the left
+positions, also including the single position on the distinguished
+leg by \eqref{eq:special}. On any other odd leg compare the counts
+\emph{before} the shift $c\to y$. Sets avoiding $c$ contribute
+equally to all the selected positions of this leg, by
+\eqref{eq:trace}, whereas sets containing $c$ exclude its single
+position. The latter position therefore has count at most that of
+a left position, if one exists. The shift $c\to y$ leaves all
+these marginal counts unchanged, since it touches no position on
+this leg. When there is no left position the single position itself
+is the leaf. The first left position
+of any leg has exactly its original leaf count. Indeed the shift in
+the first pair does not change the ambient collection, since its
+right position can always be replaced by the leaf, and no subsequent
+shift touches that leaf. A leg of one vertex also retains its leaf
+count, even if distinguished, since the gain computed before
+\eqref{eq:special} is then zero. These observations prove the upper
+bound.
+
+For the lower bound, every right position has ambient count at most
+that of its paired left position immediately after their shift, and
+later shifts leave both counts unchanged. With a distinguished leg
+the last shift also makes the count for $c$ at most that for $y$.
+In the all-even case the same comparison with any $i\in B$ follows
+by summing \eqref{eq:evenweight} and including the common sets.
+Hence $p_*$ is the largest of the $n+1$ vertex probabilities in
+$\mathcal D$, whose sum is $r$. This proves \eqref{eq:marginal}.
+Also $p_*<1$, since all $r$-subsets of $B$ are independent and
+are retained throughout the ambient shifts, and $A\ge 2r$.
+
+\subsection*{Conditional counts}
+
+Prescribe the presence of $h_j$ and the absence of $e_j$ distinct
+positions of $B$ on each leg $j$, using disjoint prescriptions.
+We show that the counting polynomial of the ambient sets satisfying
+the prescription, across all ranks, is
+\begin{equation}\label{eq:polynomial}
+ z^h(F+zK),\qquad F=\prod_j P_{L_j},\qquad
+ L_j=\ell_j-2h_j-e_j,\qquad h=\sum_jh_j ,
+\end{equation}
+with $K$ as in Lemma~\ref{lem:rate}.
+
+For the first term, the factor for a fully specified leg trace of
+size $u$ is $z^uP_{b_j-u}$. To sum over an unspecified position use
+\[
+ P_v+zP_{v-1}=P_{v+1}.
+\]
+Thus specifying $h_j$ positions as present, $e_j$ as absent and
+summing over the rest gives
+\[
+ z^{h_j}P_{b_j-h_j+(a_j-h_j-e_j)}=z^{h_j}P_{L_j}.
+\]
+For the second term, the factor for an even leg or the distinguished
+leg has the path index reduced by one, so $\tau_j=1$. On another
+odd leg, the single position is forbidden in this term. Requiring
+it present gives $K=0$. Requiring it absent gives $\tau_j=0$,
+while leaving it unspecified gives $\tau_j=1$ since only its
+absence contributes. This proves \eqref{eq:polynomial}, including
+the requirement $\tau_j=1$ on untouched legs. In particular,
+requiring one more position on leg $i$ to be present reduces the
+$i$th path index by two in each term, or makes the second term zero
+if the newly required position is forbidden there.
+
+Now take $M$ as in Lemma~\ref{lem:rate}, and put $m=\lfloor M\rfloor$,
+$N=m-r$. By \eqref{eq:size} and the terms defining $M$,
+\[
+ m\ge3r,\qquad m\ge A,\qquad
+ 5m\ge 2n+7r-4,\qquad m\ge n-2r.
+\]
+For a positive-probability prescription and $s=r-h\ge1$,
+taking coefficients in \eqref{eq:polynomial} shows that the
+conditional inclusion probability of any remaining point is
+exactly the ratio of Lemma~\ref{lem:rate}. It is therefore at most
+$s/(m-h-e)$, where $e=\sum_j e_j$. For $s=0$ the probability is zero.
+Thus the comparison applies. Moreover
+\[
+ \max\left\{\frac{2r}{5N-4r+6},\frac{r}{N+2r+1}\right\}
+ \le\frac{r}{n+1-r}\le\frac{p_*}{1-p_*}.
+\]
+Consequently Lemma~\ref{lem:transfer} applies to $X$.
+
+\section{Equality and reversal of the shifts}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+If there is an odd leg, let $\mathcal S$ consist of the traces on
+$B$ of the shifted rank-$r$ family. If all legs are even, let
+$\mathcal S$ consist of the traces on $B$ of the stable family
+obtained by the weighted shifts. In both cases take the increasing
+closure
+\[
+ \mathcal E=\{U\subseteq B:S\subseteq U\text{ for some }S\in\mathcal S\}.
+\]
+Then $\mathcal E$ is intersecting and has only
+nonempty members. By construction, Lemma~\ref{lem:transfer} and
+\eqref{eq:marginal},
+\begin{equation}\label{eq:chain}
+ M_r(T)\le |\mathcal F|\le Z\Prob(X\in\mathcal E)
+       \le Zp_*\le M_r(T).
+\end{equation}
+In the all-even case the bound $|\mathcal F|\le Z\Prob(X\in\mathcal E)$
+includes both passage to
+the weights of the initial traces and every subsequent nondecreasing
+change in weight. Thus each of those inequalities is also an equality.
+
+There is consequently an $i\in B$ in every generating trace, since
+these traces have size at most $r$. In the odd-leg case the shifted
+family is the entire star at $i$ in $\mathcal D$, by equality of
+sizes. In the all-even case the stable trace family consists of
+all positive-weight traces containing $i$, since their total weight
+is at most $Zp_*$. We explain carefully why a common point survives
+reversal.
+
+We will use the following elementary connectivity observation. For
+$u\in B$, all $(r-1)$-subsets of $B\setminus\{u\}$ are connected by
+steps between disjoint sets. Indeed, two sets differing by one
+element have a common disjoint $(r-1)$-set in $B\setminus\{u\}$,
+as $A-1\ge 2r-1$, and one-element replacements connect all such
+sets. Every further set of size at most $r-1$ has a disjoint
+$(r-1)$-subset of $B\setminus\{u\}$ as well.
+
+Suppose we undo a shift $v\to u$ for which the resulting family has
+common point $u$ and contains all sets $u+S$ for
+$S\in\binom{B\setminus\{u\}}{r-1}$, with $v\notin B$. For each
+tail $S$ off $\{u,v\}$ with $u+S$ present, exactly one of $u+S,v+S$
+was present before the shift, since otherwise $v+S$ would still be
+present. Mark the tail by that earlier choice of $u$ or $v$.
+Two disjoint tails must have the same mark by intersection before
+the shift. The connectivity observation shows that all marks agree.
+Sets containing both points are unchanged, and sets containing
+neither could not have been present. Thus the preceding family has
+a common point, either $u$ or $v$. Undoing a shift whose two
+positions avoid a given common point simply preserves that point.
+
+First undo the trace shifts, if any, in the all-even case. At the
+start every $r$-subset of $B$ containing $i$ occurs, since all
+such traces have positive weight. As long as $i$ is common,
+the total weight at that stage equals $M_r(T)$, so all
+positive-weight traces containing $i$ are present. Thus a reversed
+shift into $i$ satisfies the conditions of the preceding paragraph.
+If at some step $c$ becomes common, it is common at all earlier
+steps, because the forward trace shifts never introduce $c$.
+We obtain a common point in the original trace family, and hence
+in the family just after the pair shifts.
+
+Finally undo the ordinary shifts on the rank-$r$ family, including
+the last shift into $y$ when it was performed. These shifts use
+disjoint pairs of positions, and all their sources are outside $B$.
+If the common point is outside $B$ in the all-even case it is $c$,
+which was untouched by the pair shifts. If no shift targets a common
+point in $B$, it too persists at every reversal. Otherwise, until the shift
+into the common point is reached, the family remains the full star
+there in its current ambient collection. Indeed in the all-even
+case this is true initially by \eqref{eq:chain} and the upper bound
+on its ambient count, and shifts on other positions preserve both
+that count and containment in the star. Every pure $r$-subset of
+$B$ was retained in the ambient collection throughout. The marking
+argument therefore applies at the shift into the common point.
+Neither position of this shift was used earlier, so the common point
+it gives persists through all remaining reversals.
+
+We have proved that $\mathcal F$ has a common vertex $v$. Since
+$\mathcal F\subseteq\Star_r(T;v)$ and
+$|\mathcal F|=M_r(T)\ge|\Star_r(T;v)|$, the two families are equal. Conversely, every largest star is
+intersecting and has the asserted size.
+\end{proof}
+
+\section*{Reproducibility and disclosure}
+
+The \href{https://doi.org/10.5281/zenodo.25365550}{versioned archive}
+and the \href{https://github.com/thriller1982/holroyd-talbot-strict-general-spiders/releases/tag/v1.0.0}{GitHub release}
+include the source, the JavaScript calculation printed in the proof
+and a Python check using direct polynomial expansion. Both check
+the signs in the coefficient certificate of Lemma~\ref{lem:uniform}.
+The surrounding arguments are mathematical deductions and require
+separate scrutiny.
+
+OpenAI ChatGPT/Codex was used extensively to develop the argument,
+write and revise the manuscript, prepare verification programs,
+check references and conduct internal mathematical reviews.
+These reviews were AI-assisted. This preprint has not undergone
+external peer review. The strict theorem has not been formally verified
+in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{HT}
+F.~C. Holroyd and J. Talbot,
+Graphs with the Erd\H{o}s--Ko--Rado property,
+\emph{Discrete Mathematics} \textbf{293} (2005), 165--176.
+\href{https://arxiv.org/abs/math/0307073}{arXiv:math/0307073}.
+
+\bibitem{HK}
+G. Hurlbert and V. Kamat,
+On intersecting families of independent sets in trees,
+\emph{Discrete Applied Mathematics} \textbf{321} (2022), 4--9.
+\href{https://doi.org/10.1016/j.dam.2022.06.028}{doi:10.1016/j.dam.2022.06.028}.
+
+\bibitem{FH}
+P. Frankl and G. Hurlbert,
+On the Holroyd--Talbot conjecture for sparse graphs,
+\emph{Discrete Mathematics} \textbf{347} (2024), 113742.
+\href{https://doi.org/10.1016/j.disc.2023.113742}{doi:10.1016/j.disc.2023.113742}.
+
+\bibitem{Survey}
+G. Hurlbert, A survey of the Holroyd--Talbot conjecture,
+\href{https://arxiv.org/abs/2501.16144v4}{arXiv:2501.16144v4} (2026).
+
+\bibitem{Spider}
+Q. Liu, The Holroyd--Talbot star bound for spiders of arbitrary arm lengths,
+Zenodo preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24993414}{doi:10.5281/zenodo.24993414}.
+
+\bibitem{Tree}
+Q. Liu, Intersecting families of independent sets in trees, v1.1.1,
+Zenodo preprint (2026).
+\href{https://doi.org/10.5281/zenodo.25363673}{doi:10.5281/zenodo.25363673}.
+\end{thebibliography}
+\end{document}
