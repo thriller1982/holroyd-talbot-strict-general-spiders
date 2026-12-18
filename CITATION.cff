@@ -6,11 +6,11 @@ authors:
   - family-names: "Liu"
     given-names: "Qingyong"
     orcid: "https://orcid.org/0009-0005-9968-512X"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-18
 repository-code: "https://github.com/thriller1982/holroyd-talbot-strict-general-spiders"
-url: "https://github.com/thriller1982/holroyd-talbot-strict-general-spiders/releases/tag/v1.0.0"
-doi: "10.5281/zenodo.25365550"
+url: "https://github.com/thriller1982/holroyd-talbot-strict-general-spiders/releases/tag/v1.1.0"
+doi: "10.5281/zenodo.25373264"
 preferred-citation:
   type: generic
   title: "The Strict Holroyd–Talbot Theorem for Spiders"
@@ -19,8 +19,8 @@ preferred-citation:
       given-names: "Qingyong"
       orcid: "https://orcid.org/0009-0005-9968-512X"
   year: 2026
-  version: "1.0.0"
+  version: "1.1.0"
   publisher:
     name: "Zenodo"
-  doi: "10.5281/zenodo.25365550"
-  url: "https://zenodo.org/records/25365550"
+  doi: "10.5281/zenodo.25373264"
+  url: "https://zenodo.org/records/25373264"

@@ -9,12 +9,12 @@
 \allowdisplaybreaks
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={The Strict Holroyd-Talbot Theorem for Spiders},
-  pdfauthor={Qingyong Liu},pdfsubject={Combinatorics, preprint v1.0.0}}
+  pdfauthor={Qingyong Liu},pdfsubject={Combinatorics, preprint v1.1.0}}
 \title{The Strict Holroyd--Talbot Theorem for Spiders}
 \author{Qingyong Liu\\[-1pt]
   \small\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}}
-\date{\small Preprint v1.0.0 \enspace$\cdot$\enspace 18 December 2026\\
-  \href{https://doi.org/10.5281/zenodo.25365550}{doi:10.5281/zenodo.25365550}}
+\date{\small Preprint v1.1.0 \enspace$\cdot$\enspace 18 December 2026\\
+  \href{https://doi.org/10.5281/zenodo.25373264}{doi:10.5281/zenodo.25373264}}
 \begin{document}
 \maketitle
 
@@ -1160,10 +1160,48 @@ $|\mathcal F|=M_r(T)\ge|\Star_r(T;v)|$, the two families are equal. Conversely, 
 intersecting and has the asserted size.
 \end{proof}
 
+\section*{Formal verification in Lean 4}
+
+This version includes a Lean~4.37.0 formalization of
+Theorem~\ref{thm:main}. The \href{https://github.com/thriller1982/holroyd-talbot-strict-general-spiders/tree/v1.1.0/Lean}{Lean project}
+gives two statements in the namespace \texttt{General.Palomar}.
+A preferred leaf ends a shortest odd leg if one exists, and a
+longest even leg otherwise. Ties are allowed.
+
+\begin{description}
+\item[\texttt{strictSpiderConclusion}] For any preferred leaf $u$,
+the size of an intersecting family is at most $|\Star_r(T;u)|$.
+Equality is equivalent to being a full star at some vertex $v$
+with $|\Star_r(T;v)|=|\Star_r(T;u)|$.
+\item[\texttt{strictSpiderTheorem}] For every spider and family
+satisfying the hypotheses, there exists a preferred leaf with
+this conclusion.
+\end{description}
+
+Applying the bound to each vertex star shows that
+$|\Star_r(T;u)|=M_r(T)$. The formal rank condition requires $r\ge1$
+and $2r<|D|$ for every maximal independent set $D$, which is
+equivalent to $2r<\mu(T)$ for positive $r$. A family is a predicate
+on vertex sets. Its cardinality is computed by summing the indicator
+over a duplicate-free enumeration of all vertex sets.
+
+The paper proves the bound and the classification together. The
+Lean development reuses the graph model and the non-strict bound
+from~\cite{Spider}, then proves the equality classification. It
+handles ranks one and two separately. At higher ranks the proof
+splits according to whether all legs are even. The polynomial
+certificate is checked within Lean.
+
+The file \texttt{Challenge.lean} states the two claims with
+deliberate proof holes. The separate \texttt{Solution.lean}
+proves them without importing the challenge. From the
+\texttt{Lean} directory, run \texttt{lake build Solution}
+to check the proofs and inspect their axiom reports.
+
 \section*{Reproducibility and disclosure}
 
-The \href{https://doi.org/10.5281/zenodo.25365550}{versioned archive}
-and the \href{https://github.com/thriller1982/holroyd-talbot-strict-general-spiders/releases/tag/v1.0.0}{GitHub release}
+The \href{https://doi.org/10.5281/zenodo.25373264}{versioned archive}
+and the \href{https://github.com/thriller1982/holroyd-talbot-strict-general-spiders/releases/tag/v1.1.0}{GitHub release}
 include the source, the JavaScript calculation printed in the proof
 and a Python check using direct polynomial expansion. Both check
 the signs in the coefficient certificate of Lemma~\ref{lem:uniform}.
@@ -1171,11 +1209,10 @@ The surrounding arguments are mathematical deductions and require
 separate scrutiny.
 
 OpenAI ChatGPT/Codex was used extensively to develop the argument,
-write and revise the manuscript, prepare verification programs,
+write and revise the manuscript, formalize the theorem, prepare verification programs,
 check references and conduct internal mathematical reviews.
 These reviews were AI-assisted. This preprint has not undergone
-external peer review. The strict theorem has not been formally verified
-in Lean.
+external peer review.
 
 \begin{thebibliography}{9}
 \bibitem{HT}

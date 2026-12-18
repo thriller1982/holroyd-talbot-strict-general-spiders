@@ -1,0 +1,72 @@
+version: "v0.4"
+project:
+  name: "The Strict Holroyd–Talbot Theorem for Spiders"
+  description: >-
+    For a finite spider with arbitrary positive arm lengths, let μ be the minimum size
+    of a maximal independent set. For every positive integer r with 2r < μ, the star
+    at any preferred leaf is maximum among intersecting families of independent
+    r-sets. Equality holds precisely for full stars of maximum size, at any vertex
+    attaining that size. A preferred leaf ends a shortest odd arm when an odd arm
+    exists, or a longest even arm otherwise. The formalization covers paths and permits ties.
+  authors: ["Qingyong Liu"]
+  responsible_maintainers: ["Qingyong Liu"]
+  license: MIT
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C69", "05C05"]
+sources:
+  - title: "The Strict Holroyd–Talbot Theorem for Spiders"
+    authors: ["Qingyong Liu"]
+    type: paper
+    relationship: formalizes
+    location: "https://doi.org/10.5281/zenodo.25365550"
+    note: "Theorem 1 of the first edition, v1.0.0, commit cf17a18f21899be923b73559f17fc2fbe7a1a503. The second edition adds this Lean development."
+  - title: "The Holroyd–Talbot star bound for spiders of arbitrary arm lengths"
+    authors: ["Qingyong Liu"]
+    type: paper
+    relationship: background
+    location: "https://doi.org/10.5281/zenodo.24993414"
+    note: "Source of the non-strict bound and the preferred-leaf formulation used in the proof. The corresponding Lean code is included."
+  - title: "Graphs with the Erdős–Ko–Rado property"
+    authors: ["F. C. Holroyd", "J. Talbot"]
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/abs/math/0307073"
+    note: "The general conjecture motivates the strict rank range."
+related_formalizations:
+  - id: "https://data.palomar-registry.org/entries/PALOMAR-2026-12-09-000048-v1.json"
+    relationship: builds-on
+    note: "Uses the graph model, enumeration and preferred-leaf bound of thriller1982/holroyd-talbot-general-spiders at 6e6889ce6a290168063dd40d925bbaa177a47998. The new proof classifies equality in the strict range."
+status:
+  scope: "All positive numbers of positive-length arms. All r ≥ 1 with 2r < μ. No equality classification at 2r = μ."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT and Codex"
+      models: []
+      tool_setup: "AI assistance in proof development, decomposition, Lean coding, finite certificates, review, writing and release preparation. Lean 4.37.0 with pinned Mathlib."
+  notes: "Specific model revisions and costs were not recorded for all stages. The generator supplies candidate polynomial coefficients. Lean verifies the certificate."
+fidelity:
+  divergences: >-
+    The preferred-leaf bound is reused in Lean, whereas the paper gives a self-contained proof.
+    The public statements use exhaustive finite lists and quantify over graph-maximal independent sets.
+    In the all-even case the development uses one pass over the trace targets and proves preservation of earlier stability.
+    The two intentional holes in the separate challenge are excluded from proof-side counts.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Internal AI-assisted checks, Lean compilation and axiom checks. No external peer review or independent human verification is claimed."
+alignment:
+  namespace: General.Palomar
+  statements:
+    - source: "Theorem 1, expressed with an existing preferred leaf"
+      lean: General.Palomar.strictSpiderTheorem
+      module: Solution
+      status: proved
+    - source: "Theorem 1 with any prescribed preferred leaf, using the earlier star bound"
+      lean: General.Palomar.strictSpiderConclusion
+      module: Solution
+      status: proved
