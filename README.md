@@ -6,6 +6,10 @@
 
 **New in v1.1.0** · [Lean 4 proof](Lean/README.md) · [Formal statements](Lean/Challenge.lean) · [Proof entry point](Lean/Solution.lean) · [First edition](https://doi.org/10.5281/zenodo.25365550)
 
+[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000205.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000205&version=1)
+
+The Lean proof at [`f68e3b163b25`](https://github.com/thriller1982/holroyd-talbot-strict-general-spiders/commit/f68e3b163b25fbb1ad50b896eb7113090d089dbf) was registered on 19 December 2026 as [PALOMAR-2026-12-19-000205, version 1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000205&version=1). The entry includes both formal statements, the verification results and the automated review.
+
 ## The result
 
 Take any spider $T$ formed by joining paths of arbitrary positive lengths at a common endpoint. Paths are included. Write $\mu(T)$ for the minimum size of an inclusion-maximal independent set.
@@ -54,7 +58,7 @@ To build the paper, change into `LaTeX` and run the following command twice or u
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode StrictHolroydTalbotSpiders.tex
 ```
 
-The [release](https://github.com/thriller1982/holroyd-talbot-strict-general-spiders/releases/tag/v1.1.0) provides the PDF, TeX, a complete ZIP with the Lean project, a verification report and an external SHA-256 manifest. The [manifest in this repository](SHA256SUMS.txt) covers the files inside the ZIP except the manifest itself. PDF hashes may change when rebuilding with different timestamps or TeX installations.
+The [release](https://github.com/thriller1982/holroyd-talbot-strict-general-spiders/releases/tag/v1.1.0) provides the PDF, TeX, a complete ZIP with the Lean project, a verification report and an external SHA-256 manifest. The [v1.1.0 manifest](https://github.com/thriller1982/holroyd-talbot-strict-general-spiders/blob/v1.1.0/SHA256SUMS.txt) covers the files inside the release ZIP except the manifest itself. For the current checkout, use [SHA256SUMS.txt](SHA256SUMS.txt). PDF hashes may change when rebuilding with different timestamps or TeX installations.
 
 ## Scope of verification
 
